@@ -1,0 +1,369 @@
+/* ────────────────────────────────────────────
+   COMPONENTS CSS  –  shared panel styles
+   ──────────────────────────────────────────── */
+
+/* ── Panel Card (used by all components) ── */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.panel:hover { border-color: var(--border-light); }
+
+.panel-header {
+  padding: 18px 22px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.panel-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.panel-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.panel-body {
+  padding: 0 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Response / Output Box ── */
+.response-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  min-height: 60px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  transition: border-color 0.2s;
+}
+.response-box.has-content {
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+
+/* ── Form Row ── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ── Data Table ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.data-table thead tr {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.data-table th {
+  font-size: 0.68rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 12px 18px;
+  text-align: left;
+}
+.data-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.data-table tbody tr:last-child { border-bottom: none; }
+.data-table tbody tr:hover { background: var(--bg-elevated); }
+.data-table td {
+  padding: 13px 18px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+.data-table td.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+}
+.data-table td.muted { color: var(--text-muted); }
+
+.table-empty {
+  padding: 48px;
+  text-align: center;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+
+/* ── Loading Pulse ── */
+.loading-pulse {
+  background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--border-light) 50%, var(--bg-elevated) 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* ── Success / Error messages ── */
+.msg-success {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--green);
+  padding: 8px 12px;
+  background: var(--green-dim);
+  border-radius: var(--radius);
+  border: 1px solid rgba(34,197,94,0.2);
+}
+.msg-error {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--red);
+  padding: 8px 12px;
+  background: var(--red-dim);
+  border-radius: var(--radius);
+  border: 1px solid rgba(239,68,68,0.2);
+}
+
+/* ── Textarea override ── */
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* ── Agent panel accent ── */
+.agent-glow {
+  position: relative;
+}
+.agent-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent), transparent 50%, var(--blue));
+  z-index: -1;
+  opacity: 0.25;
+}
+
+/* ── AI Response Renderer ── */
+.ai-response-wrap {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.ai-response-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.ai-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.ai-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ai-response-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Markdown elements inside response */
+.ai-response-body .ai-h {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+  margin: 12px 0 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.ai-response-body .ai-h:first-child { margin-top: 0; }
+
+.ai-response-body .ai-p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin: 3px 0;
+}
+.ai-response-body .ai-p strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.ai-response-body .ai-p em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.ai-response-body .ai-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 0;
+  margin: 4px 0;
+}
+.ai-response-body .ai-list li {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding: 5px 12px 5px 30px;
+  position: relative;
+  border-radius: 6px;
+  transition: background 0.12s;
+}
+.ai-response-body .ai-list li:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.ai-response-body .ai-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 12px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ai-response-body .ai-list li strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.ai-response-body .ai-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 0;
+}
+
+.ai-response-body .ai-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  background: var(--bg-base);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* Shimmer skeleton lines */
+.ai-shimmer-line {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    var(--border-light) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+  margin: 6px 0;
+}
+
+/* ── Agent Step Progress ── */
+.agent-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.agent-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  transition: all 0.3s;
+}
+
+.agent-step .step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.agent-step .step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  transition: color 0.3s;
+}
+
+.agent-step.pending .step-dot  { background: var(--border-light); }
+.agent-step.pending .step-label { color: var(--text-muted); }
+
+.agent-step.active .step-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+.agent-step.active .step-label { color: var(--accent); font-weight: 600; }
+
+.agent-step.done .step-dot  { background: var(--green); }
+.agent-step.done .step-label { color: var(--green); }
+.agent-step.done .step-label::after { content: ' ✓'; font-size: 0.7rem; }
+
+/* Blue dot variant for RAG */
+.ai-response-wrap .ai-dot[style*="var(--blue)"] {
+  animation: none;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
